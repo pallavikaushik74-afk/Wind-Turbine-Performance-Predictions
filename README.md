@@ -37,19 +37,14 @@ Test set = the last 20% of the timeline (roughly the last four months, ending Ma
 
 ## Figures
 
-**1-hour-ahead forecast vs actual power**
-
-![1-hour-ahead forecast vs actual power](assets/forecast_vs_actual_1h.png)
-
-The model follows the ramps well but smooths out the flat top at full power, where the simple persistence forecast happens to do better. This is one reason the gains at short horizons are modest.
-
-**Forecast error by horizon**
-
-![RMSE by horizon for each model](assets/rmse_by_horizon.png)
-
-**The wind power curve**
-
-![Wind speed vs active power](assets/power_curve.png)
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-15 121031.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180044.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180154.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180214.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180234.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180258.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180312.png"
+"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180342.png"
 
 ## Method
 
