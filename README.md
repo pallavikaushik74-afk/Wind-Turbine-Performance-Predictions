@@ -65,12 +65,9 @@ The final pipeline uses only information that is available at forecast time, and
 wind-turbine-power-forecasting/
 ├── app/streamlit_app.py                       # interactive dashboard
 ├── data/Turbine_Data.csv                      # 10-minute SCADA readings
-├── notebooks/
-│   ├── 01_wind_power_forecasting.ipynb        # full analysis, outputs included
-│   └── 02_simple_version_for_learning.ipynb   # shorter step-by-step version
-├── assets/                                    # figures used in this README
+├── notebooks/wind_turbine_new.ipynb                                   
 ├── docs/index.html                            # animated showcase page
-├── models/                                    # saved models (git-ignored)
+├── models/.gitkeep                             # saved models (git-ignored)
 ├── requirements.txt
 └── LICENSE
 ```
