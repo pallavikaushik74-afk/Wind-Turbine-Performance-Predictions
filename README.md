@@ -35,17 +35,6 @@ Test set = the last 20% of the timeline (roughly the last four months, ending Ma
 
 **Scenario B** adds a wind-speed forecast for the target time as an input and reaches R² of about 0.98 at every horizon. This is an **upper bound**: the actual future wind speed stands in for a real weather forecast.
 
-## Figures
-
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-15 121031.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180044.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180154.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180214.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180234.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180258.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180312.png"
-"C:\Users\palla\OneDrive\Pictures\Screenshots\Screenshot 2026-12-16 180342.png"
-
 ## Method
 
 1. **Regular time grid:** the data is reindexed to exact 10-minute steps. Missing readings stay as gaps, so a lag always means exactly 10 minutes.
