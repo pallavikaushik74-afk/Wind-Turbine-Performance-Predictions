@@ -1,104 +1,131 @@
-# Wind Turbine Performance Prediction Using Machine Learning
+# ⚡ Wind Turbine Power Forecasting (Time Series)
 
-## Project Overview
+Forecasts a wind turbine's active power (kW) **10 minutes, 1 hour and 3 hours ahead** from 10-minute SCADA readings. The project uses lag features, rolling statistics and walk-forward validation, and compares every model against a persistence baseline.
 
-This project focuses on predicting the electrical power output of wind turbines using Machine Learning regression techniques. It analyzes operational parameters such as wind speed, wind direction, theoretical power and timestamp information to understand turbine performance and estimate actual power generation.
+## Contents
 
-The primary objective is to develop predictive models that can estimate **LV ActivePower (kW)** based on available turbine operating conditions.
+[Problem](#problem) · [Key findings](#key-findings) · [Results](#results) · [Method](#method) · [Data leakage fixed](#data-leakage-found-and-fixed) · [Limitations](#limitations) · [Project structure](#project-structure) · [Run it](#run-it) · [Next steps](#next-steps)
 
-The project demonstrates the application of data preprocessing, exploratory data analysis, feature analysis, regression modelling and model evaluation in the renewable energy domain.
+## Problem
 
-## Objectives
+Wind farms need to know how much power a turbine will produce soon, to plan grid supply and maintenance. This project asks: **given the last few hours of readings, how well can we forecast the next 10 minutes, 1 hour and 3 hours of output?**
 
-- Analyze wind turbine operational data to identify patterns affecting power generation.
-- Perform data preprocessing and exploratory data analysis.
-- Investigate relationships between wind speed and actual power output.
-- Develop and compare multiple Machine Learning regression models.
-- Evaluate predictive performance using standard regression metrics.
-- Build an interactive interface to visualize predictions and model performance.
+**Key terms**
+- **Forecast horizon:** how far ahead we predict.
+- **Persistence baseline:** the simplest forecast, "power later = power now". A model is only useful if it beats this.
+- **Walk-forward validation:** train on a growing slice of the past, test on the next slice, and repeat.
 
-## Dataset Description
+## Key findings
 
-The project uses a wind turbine performance dataset containing approximately 118K+ records and 25 attributes.
+- Forecasting gets harder as the horizon grows, and models help most at longer horizons.
+- At 10 minutes, persistence is almost as good as any model.
+- At 3 hours, the best model cuts RMSE by about 35% compared with persistence.
+- A wind-speed forecast as an extra input lifts R² to about 0.98 at every horizon, which shows how valuable weather forecasts are.
+- An early version scored R² of 0.999 because of **data leakage**. Finding and fixing it was the most important lesson of the project.
 
-Important variables include:
+## Results
 
-| Feature | Description |
-|---|---|
-| DateTime | Date and time of turbine observation |
-| WindSpeed | Recorded wind speed |
-| TheoreticalPower | Theoretical power generated under given conditions |
-| WindDirection | Wind direction |
-| LV ActivePower | Actual electrical power output (target variable) |
+Test set = the last 20% of the timeline (roughly the last four months, ending March 2020). Scenario A is a pure forecast.
 
-**Target Variable:** LV ActivePower (kW)
+| Horizon | Persistence R² | Best model | Best R² | RMSE reduction vs persistence |
+|---|---|---|---|---|
+| 10 min | 0.936 | Random Forest | 0.941 | about 4% |
+| 1 hour | 0.683 | Gradient Boosting (tuned) | 0.767 | about 14% |
+| 3 hours | 0.064 | Random Forest | 0.602 | about 35% |
 
-## Technologies Used
+**Scenario B** adds a wind-speed forecast for the target time as an input and reaches R² of about 0.98 at every horizon. This is an **upper bound**: the actual future wind speed stands in for a real weather forecast.
 
-- **Programming Language:** Python
-- **Data Analysis:** Pandas, NumPy
-- **Data Visualization:** Matplotlib, Seaborn
-- **Machine Learning:** Scikit-learn
-- **Application Development:** Streamlit
-- **Development Environment:** Jupyter Notebook
+## Figures
 
-## Machine Learning Models
+**1-hour-ahead forecast vs actual power**
 
-The following regression approaches are explored:
+![1-hour-ahead forecast vs actual power](assets/forecast_vs_actual_1h.png)
 
-1. Linear Regression
-2. Polynomial Regression
-3. Random Forest Regression
+The model follows the ramps well but smooths out the flat top at full power, where the simple persistence forecast happens to do better. This is one reason the gains at short horizons are modest.
 
-The models are used to investigate how different regression techniques capture relationships between turbine operating conditions and actual power generation.
+**Forecast error by horizon**
 
-## Model Evaluation
+![RMSE by horizon for each model](assets/rmse_by_horizon.png)
 
-The models are evaluated using:
+**The wind power curve**
 
-- **Mean Absolute Error (MAE):** Measures the average absolute prediction error.
-- **Root Mean Squared Error (RMSE):** Measures prediction error while penalizing larger errors.
-- **R² Score:** Measures the proportion of variance explained by the model.
+![Wind speed vs active power](assets/power_curve.png)
 
-These metrics help compare model performance and understand predictive accuracy.
+## Method
 
-## Project Workflow
+1. **Regular time grid:** the data is reindexed to exact 10-minute steps. Missing readings stay as gaps, so a lag always means exactly 10 minutes.
+2. **Features** (all use data up to time *t* only):
+   - lags of power (0, 1, 2, 3, 6, 12 and 36 steps) and of wind speed (0, 1, 2 and 6 steps)
+   - rolling wind speed mean (1 h and 3 h), wind speed standard deviation (1 h) and rolling power mean (1 h)
+   - ambient temperature, plus sine/cosine encodings of wind direction, hour of day and month
+3. **Target:** active power at *t* + horizon.
+4. **Chronological split:** first 80% for training, last 20% for testing, with a gap equal to the horizon so no training label overlaps the test period.
+5. **Models:** Ridge (autoregressive), Random Forest and Gradient Boosting, the last tuned with `GridSearchCV` and `TimeSeriesSplit`.
+6. **Evaluation:** MAE, RMSE and R² on the untouched test set, plus walk-forward validation on the training period.
 
-1. Dataset collection and loading.
-2. Data cleaning and preprocessing.
-3. Exploratory Data Analysis (EDA).
-4. Feature analysis and selection.
-5. Training and testing regression models.
-6. Model evaluation and comparison.
-7. Interactive visualization using Streamlit.
+## Data leakage: found and fixed
 
-## Interactive Dashboard
+An early version of this project scored R² of about 0.999. It used sensor readings (rotor and generator RPM, reactive power, gearbox and bearing temperatures) that are *effects* of power generation, together with a random train/test split. A real forecaster cannot know those values in advance, so the score was inflated.
 
-The project includes a Streamlit-based application to present wind turbine performance analysis and prediction results in an interactive format.
+The final pipeline uses only information that is available at forecast time, and splits the data in time order.
 
-## Applications
+## Limitations
 
-- Wind energy production analysis.
-- Turbine performance monitoring.
-- Understanding wind speed and power generation relationships.
-- Supporting data-driven renewable energy analysis.
+- In walk-forward validation at the 1-hour horizon, the model beats persistence on RMSE in 4 of 5 folds, but only by a small margin, and not on MAE. The data covers about two years with strong seasons, so short-horizon gains are not consistent.
+- The data comes from a single turbine, so the results may not carry over to other sites.
+- Scenario B assumes a perfect wind forecast, so its scores are optimistic.
 
-## Future Improvements
+## Project structure
 
-- Incorporate time-series forecasting techniques.
-- Explore advanced ensemble learning algorithms.
-- Perform hyperparameter optimization.
-- Investigate turbine efficiency and anomaly detection.
-- Integrate real-time turbine monitoring data.
+```
+wind-turbine-power-forecasting/
+├── app/streamlit_app.py                       # interactive dashboard
+├── data/Turbine_Data.csv                      # 10-minute SCADA readings
+├── notebooks/
+│   ├── 01_wind_power_forecasting.ipynb        # full analysis, outputs included
+│   └── 02_simple_version_for_learning.ipynb   # shorter step-by-step version
+├── assets/                                    # figures used in this README
+├── docs/index.html                            # animated showcase page
+├── models/                                    # saved models (git-ignored)
+├── requirements.txt
+└── LICENSE
+```
+
+The dashboard has five pages: Dashboard, Forecast Explorer (pick a horizon, model and date range), Data Analysis, Model Analysis and Dataset Explorer.
+
+## Run it
+
+```bash
+git clone https://github.com/pallavikaushik74-afk/wind-turbine-power-forecasting.git
+cd wind-turbine-power-forecasting
+
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+streamlit run app/streamlit_app.py   # the first load trains the models, about 1 minute
+
+pip install jupyter                  # then open the notebooks folder
+jupyter notebook
+```
+
+## Data
+
+`data/Turbine_Data.csv` contains 10-minute turbine readings from January 2018 to March 2020 (about 118K rows before cleaning), including active power, wind speed, wind direction and ambient temperature.
+
+<!-- TODO: add the dataset source link and licence here, for example: Source: [name](URL), licence: ... -->
+
+## Tech stack
+
+Python · Pandas · NumPy · scikit-learn · Matplotlib · Streamlit
+
+## Next steps
+
+- Add lagged turbine sensor readings as inputs (valid for forecasting, unlike same-time sensors)
+- Replace the actual future wind speed in Scenario B with a real numerical weather forecast
+- Train on more years of data to capture seasonality better
+- Add prediction intervals to show forecast uncertainty
 
 ## Author
 
-**Pallavi Kaushik**
-
-M.Sc. Industrial Mathematics and Computer Applications
-
-**Areas of Interest:** Machine Learning | Data Science | Predictive Analytics | Renewable Energy
-
----
-
-*This project is developed for academic and practical exploration of Machine Learning applications in renewable energy systems.*
+**Pallavi Kaushik** · MSc Industrial Mathematics and Computer Applications, SPPU · [GitHub](https://github.com/pallavikaushik74-afk)
