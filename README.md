@@ -77,17 +77,17 @@ The dashboard has five pages: Dashboard, Forecast Explorer (pick a horizon, mode
 ## Run it
 
 ```bash
-git clone https://github.com/pallavikaushik74-afk/wind-turbine-power-forecasting.git
-cd wind-turbine-power-forecasting
+git clone https://github.com/pallavikaushik74-afk/Wind-Turbine-Performance-Predictions.git
+cd Wind-Turbine-Performance-Predictions
 
 python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-streamlit run app/streamlit_app.py   # the first load trains the models, about 1 minute
+streamlit run Wind_app.py
 
-pip install jupyter                  # then open the notebooks folder
-jupyter notebook
+pip install jupyter
+jupyter notebook Wind_turbine_new.ipynb
 ```
 
 ## Data
