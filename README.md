@@ -72,7 +72,7 @@ Wind-Turbine-Performance-Predictions/
 └── LICENSE
 ```
 
-The dashboard has five pages: Dashboard, Forecast Explorer (pick a horizon, model and date range), Data Analysis, Model Analysis and Dataset Explorer.
+The dashboard has five pages: Overview, Live Monitor (historical replay), Forecast Explorer, Model Intelligence and Data Explorer.
 
 ## Run it
 
@@ -92,9 +92,8 @@ jupyter notebook Wind_turbine_new.ipynb
 
 ## Data
 
-`data/Turbine_Data.csv` contains 10-minute turbine readings from January 2018 to March 2020 (about 118K rows before cleaning), including active power, wind speed, wind direction and ambient temperature.
-
-<!-- TODO: add the dataset source link and licence here, for example: Source: [name](URL), licence: ... -->
+`Turbine_Data.csv` contains 10-minute turbine readings from January 2018 to March 2020 (about 118K rows before cleaning), including active power, wind speed, wind direction and ambient temperature.
+Source: Kaggle (https://www.kaggle.com/datasets/theforcecoder/wind-power-forecasting)
 
 ## Tech stack
 
