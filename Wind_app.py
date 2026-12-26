@@ -31,7 +31,7 @@ HORIZONS = {
 GB_PARAMS = {
     "10 min": {"learning_rate": 0.05, "max_depth": 3, "max_iter": 200},
     "1 hour": {"learning_rate": 0.05, "max_depth": 5, "max_iter": 200},
-    "3 hours": {"learning_rate": 0.1, "max_depth": 3, "max_iter": 200},
+    "3 hours": {"learning_rate": 0.05, "max_depth": 3, "max_iter": 200},
 }
 
 GB = "Gradient Boosting (tuned)"
