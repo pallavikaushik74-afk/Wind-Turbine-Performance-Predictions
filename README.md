@@ -62,13 +62,13 @@ The final pipeline uses only information that is available at forecast time, and
 ## Project structure
 
 ```
-wind-turbine-power-forecasting/
-├── app/streamlit_app.py                       # interactive dashboard
-├── data/Turbine_Data.csv                      # 10-minute SCADA readings
-├── notebooks/wind_turbine_new.ipynb                                   
-├── docs/index.html                            # animated showcase page
-├── models/.gitkeep                             # saved models (git-ignored)
+Wind-Turbine-Performance-Predictions/
+├── Wind_app.py              # interactive dashboard
+├── Wind_turbine_new.ipynb   # analysis and models
+├── Turbine_Data.csv         # 10-minute SCADA readings
+├── index.html               # showcase page
 ├── requirements.txt
+├── README.md
 └── LICENSE
 ```
 
