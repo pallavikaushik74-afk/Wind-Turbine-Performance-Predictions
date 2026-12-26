@@ -4,7 +4,7 @@ Forecasts a wind turbine's active power (kW) **10 minutes, 1 hour and 3 hours ah
 
 ## Contents
 
-[Problem](#problem) · [Key findings](#key-findings) · [Results](#results) · [Method](#method) · [Data leakage fixed](#data-leakage-found-and-fixed) · [Limitations](#limitations) · [Project structure](#project-structure) · [Run it](#run-it) · [Next steps](#next-steps)
+[Problem](#problem) · [Key findings](#key-findings) · [Results](#results) · [Method](#method) · [Data leakage fixed](#data-leakage-found-and-fixed) · [Limitations](#limitations) · [Project structure](#project-structure) · [Run it](#run-it) · [Next steps](#next-steps) 
 
 ## Problem
 
@@ -73,6 +73,20 @@ Wind-Turbine-Performance-Predictions/
 ```
 
 The dashboard has five pages: Overview, Live Monitor (historical replay), Forecast Explorer, Model Intelligence and Data Explorer.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Turbine_Data.csv] --> B[Regular 10-minute time grid]
+    B --> C[Feature engineering]
+    C --> D[Chronological train/test split]
+    D --> E[Ridge, Random Forest, Gradient Boosting]
+    D --> F[Persistence baseline]
+    E --> G[Compare MAE, RMSE, R²]
+    F --> G
+    G --> H[Streamlit dashboard]
+```
 
 ## Run it
 
